@@ -30,7 +30,7 @@ struct RootView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+                ToolbarItem(placement: .navigation) {
                     SyncStatusIndicator()
                 }
                 ToolbarItem(placement: .primaryAction) {
