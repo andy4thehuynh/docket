@@ -19,7 +19,7 @@ enum KeychainService {
         if status == errSecItemNotFound {
             var addQuery = query
             addQuery[kSecValueData as String] = data
-            SecItemAdd(addQuery as CFDictionary, nil)
+            _ = SecItemAdd(addQuery as CFDictionary, nil)
         }
     }
 
@@ -44,6 +44,6 @@ enum KeychainService {
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
-        SecItemDelete(query as CFDictionary)
+        _ = SecItemDelete(query as CFDictionary)
     }
 }
