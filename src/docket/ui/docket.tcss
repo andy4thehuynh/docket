@@ -1,0 +1,131 @@
+/* Palette — each color has exactly one job:
+   #5A9BD4 pane border · #E8C87E selection/active view/key hints
+   #C46A6A overdue · #E4E1D9 text · #6B6B6B dim subtext · #16161A background */
+
+Screen {
+    background: #16161A;
+    color: #E4E1D9;
+}
+
+#header {
+    dock: top;
+    height: 1;
+    padding: 0 2;
+}
+
+#pane {
+    border: round #5A9BD4;
+    margin: 1 2;
+    padding: 1 2;
+}
+
+#footer {
+    dock: bottom;
+    height: 1;
+    padding: 0 2;
+}
+
+#empty {
+    color: #6B6B6B;
+    padding: 1 1;
+    display: none;
+}
+
+TaskList {
+    background: transparent;
+}
+
+TaskRow {
+    background: transparent;
+    height: auto;
+    padding: 0 1;
+    margin-bottom: 1;
+}
+
+TaskRow .task-main {
+    width: 1fr;
+    height: auto;
+}
+
+TaskRow .task-title {
+    color: #E4E1D9;
+}
+
+TaskRow .task-project {
+    color: #6B6B6B;
+}
+
+TaskRow .task-overdue {
+    color: #C46A6A;
+    width: auto;
+}
+
+TaskRow.-highlight {
+    background: #1E1E24;
+}
+
+TaskRow.-highlight .task-title {
+    color: #E8C87E;
+    text-style: bold;
+}
+
+/* ------------------------------------------------------------------ modals */
+
+TaskModal, SchedulePrompt, ConfirmDelete, HelpOverlay {
+    align: center middle;
+}
+
+#modal-body {
+    width: 64;
+    max-width: 90%;
+    height: auto;
+    border: round #5A9BD4;
+    background: #16161A;
+    padding: 1 2;
+}
+
+#modal-body.modal-small {
+    width: 48;
+}
+
+.modal-title {
+    color: #E4E1D9;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+.modal-hint {
+    color: #6B6B6B;
+    margin-top: 1;
+}
+
+.field-label {
+    color: #6B6B6B;
+    margin-top: 1;
+}
+
+#modal-body Input {
+    border: none;
+    height: 1;
+    background: #1E1E24;
+    padding: 0 1;
+}
+
+#modal-body Input:focus {
+    background: #26262C;
+}
+
+#modal-body Input:disabled {
+    color: #6B6B6B;
+}
+
+#modal-body TextArea {
+    border: none;
+    height: 5;
+    background: #1E1E24;
+    padding: 0 1;
+}
+
+#modal-body TextArea:focus {
+    background: #26262C;
+}
