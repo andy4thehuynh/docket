@@ -31,8 +31,26 @@ Screen {
     display: none;
 }
 
-TaskList {
+TaskList:focus {
+    background-tint: #16161A 0%;
+}
+
+TaskList:focus > TaskRow.-highlight {
+    color: #E4E1D9;
+    background: #1E1E24;
+    text-style: none;
+}
+
+TaskList, TaskList:focus {
     background: transparent;
+    scrollbar-size-vertical: 1;
+    scrollbar-color: #26262C;
+    scrollbar-color-hover: #3A3A42;
+    scrollbar-color-active: #3A3A42;
+    scrollbar-background: #16161A;
+    scrollbar-background-hover: #16161A;
+    scrollbar-background-active: #16161A;
+    scrollbar-corner-color: #16161A;
 }
 
 TaskRow {
@@ -40,6 +58,10 @@ TaskRow {
     height: auto;
     padding: 0 1;
     margin-bottom: 1;
+}
+
+TaskRow Horizontal {
+    height: auto;
 }
 
 TaskRow .task-main {

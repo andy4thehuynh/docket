@@ -11,6 +11,7 @@ from docket.ui.modals import HelpOverlay
 
 
 class DocketApp(App[None]):
+    TITLE = "Docket"
     CSS_PATH = "docket.tcss"
     BINDINGS = [
         Binding("q", "quit", "Quit", show=False),

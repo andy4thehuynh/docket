@@ -91,7 +91,7 @@ class MainScreen(Screen[None]):
     def _show_error(self, exc: Exception) -> None:
         self.notify(f"Couchbase error: {exc}", severity="error", timeout=8)
 
-    def _show_tasks(self, view: View, tasks: list[Task]) -> None:
+    async def _show_tasks(self, view: View, tasks: list[Task]) -> None:
         if view is not self.current_view:
             return  # stale load; another view was selected meanwhile
         task_list = self.query_one("#tasks", TaskList)
@@ -99,8 +99,8 @@ class MainScreen(Screen[None]):
         previous_id = selected.id if selected else None
         previous_index = task_list.index or 0
         today = _today()
-        task_list.clear()
-        task_list.extend(TaskRow(task, today) for task in tasks)
+        await task_list.clear()
+        await task_list.extend(TaskRow(task, today) for task in tasks)
         if tasks:
             index = next(
                 (i for i, task in enumerate(tasks) if task.id == previous_id),
